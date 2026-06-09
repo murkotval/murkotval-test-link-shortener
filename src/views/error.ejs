@@ -1,0 +1,8 @@
+<% var body = ''; -%>
+<% include layout.ejs %>
+<% body = ''; %>
+<div class="card" style="text-align: center; padding: 60px 20px;">
+  <h1 style="font-size: 4rem; color: #ef4444; margin-bottom: 8px;"><%= status || 500 %></h1>
+  <p style="font-size: 1.125rem; color: #6b7280; margin-bottom: 24px;"><%= message || 'Something went wrong' %></p>
+  <a href="/" class="btn btn-primary">Go Home</a>
+</div>

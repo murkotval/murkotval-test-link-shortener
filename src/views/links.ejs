@@ -1,0 +1,72 @@
+<% var body = ''; -%>
+<% include layout.ejs %>
+<% body = ''; %>
+<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+  <h2>Your Links</h2>
+  <a href="/" class="btn btn-primary">Create New</a>
+</div>
+
+<% if (locals.error) { %>
+  <div class="flash flash-error"><%= error %></div>
+<% } %>
+
+<% if (!links || links.length === 0) { %>
+  <div class="card empty-state">
+    <p>No links yet. Create your first shortened URL!</p>
+    <a href="/" class="btn btn-primary">Create a Link</a>
+  </div>
+<% } else { %>
+  <div class="stat-grid">
+    <div class="stat-card">
+      <div class="stat-value"><%= total %></div>
+      <div class="stat-label">Total Links</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-value"><%= links.filter(l => l.status === 'active').length %></div>
+      <div class="stat-label">Active</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-value"><%= links.reduce((s, l) => s + l.click_count, 0) %></div>
+      <div class="stat-label">Total Clicks</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <table>
+      <thead>
+        <tr>
+          <th>Short URL</th>
+          <th>Original</th>
+          <th>Clicks</th>
+          <th>Status</th>
+          <th>Created</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        <% links.forEach(function(link) { %>
+          <tr>
+            <td>
+              <a href="/dashboard/links/<%= link.id %>" style="color: #4f46e5; font-weight: 500;">
+                <%= link.short_code %>
+              </a>
+            </td>
+            <td style="max-width: 250px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">
+              <a href="<%= link.original_url %>" target="_blank" style="color: #6b7280; text-decoration: none;">
+                <%= link.original_url %>
+              </a>
+            </td>
+            <td><%= link.click_count %></td>
+            <td><span class="badge badge-<%= link.status %>"><%= link.status %></span></td>
+            <td style="color: #6b7280; font-size: 0.8rem;">
+              <%= new Date(link.created_at).toLocaleDateString() %>
+            </td>
+            <td>
+              <a href="/dashboard/links/<%= link.id %>" class="btn btn-secondary" style="padding: 4px 12px; font-size: 0.75rem;">View</a>
+            </td>
+          </tr>
+        <% }); %>
+      </tbody>
+    </table>
+  </div>
+<% } %>

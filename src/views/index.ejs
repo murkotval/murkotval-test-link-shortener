@@ -1,0 +1,77 @@
+<% var body = ''; -%>
+<% include layout.ejs %>
+<% body = ''; %>
+<div class="card" style="max-width: 600px; margin: 0 auto;">
+  <h2>Shorten a URL</h2>
+  <% if (locals.flash) { %>
+    <div class="flash flash-<%= flash.type %>"><%= flash.message %></div>
+  <% } %>
+  <% if (locals.result) { %>
+    <div style="padding: 16px; background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 8px; margin-bottom: 20px;">
+      <p style="font-size: 0.875rem; color: #065f46; margin-bottom: 8px;">Your shortened URL:</p>
+      <a href="<%= result.short_url %>" target="_blank" style="font-size: 1.125rem; font-weight: 600; color: #4f46e5; word-break: break-all;"><%= result.short_url %></a>
+    </div>
+  <% } %>
+  <form action="/shorten" method="POST" id="shortenForm">
+    <div class="form-group">
+      <label for="url">Enter your long URL</label>
+      <input type="url" id="url" name="url" placeholder="https://example.com/very/long/url" required>
+    </div>
+    <div class="form-group">
+      <label for="title">Title (optional)</label>
+      <input type="text" id="title" name="title" placeholder="My link">
+    </div>
+    <button type="submit" class="btn btn-primary" style="width: 100%; justify-content: center;">Shorten</button>
+  </form>
+  <div id="result" style="display: none; margin-top: 20px; padding: 16px; background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 8px;">
+    <p style="font-size: 0.875rem; color: #065f46; margin-bottom: 8px;">Your shortened URL:</p>
+    <a id="shortUrl" href="#" target="_blank" style="font-size: 1.125rem; font-weight: 600; color: #4f46e5; word-break: break-all;"></a>
+    <button class="btn btn-secondary" style="margin-top: 8px;" onclick="copyUrl()">Copy</button>
+  </div>
+</div>
+
+<script>
+document.getElementById('shortenForm')?.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const form = e.target;
+  const btn = form.querySelector('button');
+  btn.disabled = true;
+  btn.textContent = 'Shortening...';
+
+  try {
+    const res = await fetch('/api/links', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ url: form.url.value, title: form.title.value }),
+    });
+
+    if (!res.ok) {
+      const err = await res.json();
+      alert(err.error?.message || 'Something went wrong');
+      form.reset();
+      return;
+    }
+
+    const data = await res.json();
+    const result = document.getElementById('result');
+    const shortUrl = document.getElementById('shortUrl');
+    shortUrl.href = data.short_url;
+    shortUrl.textContent = data.short_url;
+    result.style.display = 'block';
+    form.url.value = '';
+    form.title.value = '';
+  } catch (err) {
+    alert('Network error: ' + err.message);
+  } finally {
+    btn.disabled = false;
+    btn.textContent = 'Shorten';
+  }
+});
+
+function copyUrl() {
+  const url = document.getElementById('shortUrl');
+  navigator.clipboard.writeText(url.textContent).then(() => {
+    alert('Copied!');
+  });
+}
+</script>

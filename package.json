@@ -1,0 +1,38 @@
+{
+  "name": "link-shortener",
+  "version": "0.1.0",
+  "description": "URL shortener and link management platform (MVP)",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "nodemon src/index.js",
+    "migrate": "knex migrate:latest",
+    "migrate:rollback": "knex migrate:rollback",
+    "seed": "knex seed:run",
+    "test": "NODE_ENV=test jest --forceExit --detectOpenHandles",
+    "test:unit": "NODE_ENV=test jest tests/unit --forceExit",
+    "test:integration": "NODE_ENV=test jest tests/integration --forceExit --runInBand",
+    "lint": "eslint src/ tests/"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "ejs": "^3.1.10",
+    "express": "^4.21.0",
+    "express-rate-limit": "^7.4.0",
+    "helmet": "^7.1.0",
+    "joi": "^17.13.3",
+    "knex": "^3.1.0",
+    "pg": "^8.12.0",
+    "telegraf": "^4.16.3",
+    "winston": "^3.14.2"
+  },
+  "nodemonConfig": {
+    "ignore": ["data/"]
+  },
+  "devDependencies": {
+    "jest": "^29.7.0",
+    "nodemon": "^3.1.4",
+    "supertest": "^7.0.0"
+  }
+}

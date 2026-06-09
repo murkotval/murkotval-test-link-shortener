@@ -1,0 +1,26 @@
+<% var body = ''; -%>
+<% include layout.ejs %>
+<% body = ''; %>
+<a href="/dashboard" class="btn btn-secondary" style="margin-bottom: 20px;">&larr; Back to Links</a>
+
+<div class="card">
+  <h2 style="margin-bottom: 8px;">Link Details</h2>
+  <table>
+    <tr><th style="width: 140px;">Short URL</th><td><a href="<%= baseUrl %>/<%= link.short_code %>" target="_blank" style="color: #4f46e5;"><%= baseUrl %>/<%= link.short_code %></a></td></tr>
+    <tr><th>Original URL</th><td style="word-break: break-all;"><a href="<%= link.original_url %>" target="_blank" style="color: #6b7280;"><%= link.original_url %></a></td></tr>
+    <tr><th>Status</th><td><span class="badge badge-<%= link.status %>"><%= link.status %></span></td></tr>
+    <tr><th>Created</th><td><%= new Date(link.created_at).toLocaleString() %></td></tr>
+    <% if (link.title) { %><tr><th>Title</th><td><%= link.title %></td></tr><% } %>
+  </table>
+</div>
+
+<div class="stat-grid">
+  <div class="stat-card">
+    <div class="stat-value"><%= stats.click_count %></div>
+    <div class="stat-label">Total Clicks</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-value"><%= stats.last_clicked_at ? new Date(stats.last_clicked_at).toLocaleDateString() : '—' %></div>
+    <div class="stat-label">Last Click</div>
+  </div>
+</div>
